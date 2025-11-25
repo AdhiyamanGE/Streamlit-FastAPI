@@ -1,5 +1,10 @@
 import mysql.connector
 import json
+import sys
+import os
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from Utilities.util import first_chunk_embed_store
 
 
 def get_data():
@@ -19,9 +24,10 @@ def get_data():
         conn.close()
         # Convert to JSON
         # print(rows)
-        json_data = json.dumps(rows, indent=4)
-        print(type(json_data))
-        return json_data
+        # json_data = json.dumps(rows, indent=4)
+        # print(type(json_data))
+        res = first_chunk_embed_store(rows)
+        return res
 
     except mysql.connector.Error as e:
         return f"MySQL Error: {e}"
