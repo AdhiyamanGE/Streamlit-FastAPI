@@ -14,4 +14,4 @@ app = FastAPI()
 def submit_form(user_prompt: str = Form(...)):
     res = retriever(user_prompt)
     print(res)
-    return "hi"
+    return res
